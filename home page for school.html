@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bright Future School</title>
+  <style>
+    /* Reset & basics */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #f7f9fc;
+      scroll-behavior: smooth;
+      color: #333;
+    }
+    h1, h2, h3 {
+      color: #004d99;
+      margin-bottom: 0.5rem;
+    }
+    a {
+      color: #004d99;
+      text-decoration: none;
+    }
+    a:hover, a:focus {
+      color: #ffcc00;
+      outline: none;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: auto;
+      -webkit-touch-callout: none;
+    }
+    header {
+      position: relative;
+      height: 320px;
+      background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    }
+    header h1 {
+      font-size: 3rem;
+      background-color: rgba(0, 77, 153, 0.7);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #004d99;
+      padding: 1rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    #menu-toggle {
+      display: none;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    #nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    #nav-links a {
+      font-weight: 600;
+      color: white;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 3px;
+      transition: color 0.3s ease, border-bottom-color 0.3s ease, transform 0.2s ease;
+    }
+    #nav-links a:hover,
+    #nav-links a:focus {
+      color: #ffcc00;
+      border-bottom-color: #ffcc00;
+      transform: scale(1.1);
+    }
+    @media (max-width: 768px) {
+      #menu-toggle {
+        display: block;
+      }
+      #nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #003366;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 1rem 0;
+        border-radius: 0 0 8px 8px;
+      }
+      #nav-links.show {
+        display: flex;
+      }
+      #nav-links a {
+        margin: 0.75rem 0;
+        text-align: center;
+      }
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto 4rem auto;
+      padding: 0 1rem;
+    }
+    section {
+      margin-bottom: 3rem;
+    }
+    .download-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .download-list li {
+      margin-bottom: 0.7rem;
+    }
+    .download-list a {
+      font-weight: 600;
+      color: #004d99;
+      border-bottom: 2px dashed transparent;
+      transition: border-color 0.3s ease;
+    }
+    .download-list a:hover, .download-list a:focus {
+      border-color: #ffcc00;
+      outline: none;
+    }
+    form {
+      max-width: 400px;
+      background: white;
+      padding: 1.5rem 1.8rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    }
+    form label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+    form input:focus, form textarea:focus {
+      border-color: #004d99;
+      outline: none;
+    }
+    form button {
+      background: #004d99;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    form button:hover, form button:focus {
+      background-color: #003366;
+      outline: none;
+    }
+    footer {
+      background: #00264d;
+      color: white;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+    footer .social-icons {
+      margin-bottom: 0.8rem;
+    }
+    footer .social-icons a {
+      color: white;
+      margin: 0 0.8rem;
+      font-size: 1.5rem;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover, footer .social-icons a:focus {
+      color: #ffcc00;
+      outline: none;
+    }
+    .card-container {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 1.2rem;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+      text-align: center;
+    }
+    .card:hover, .card:focus-within {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+    #events-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    #events-list li {
+      background: #e6f0ff;
+      margin-bottom: 0.7rem;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      font-weight: 600;
+      color: #004d99;
+    }
+    .teacher-cards {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .teacher-card {
+      background: white;
+      padding: 1rem;
+      width: 220px;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.12);
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .teacher-card:hover, .teacher-card:focus-within {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      outline: none;
+    }
+    .teacher-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .teacher-card h3 {
+      margin-bottom: 0.3rem;
+      color: #004d99;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 1rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    .gallery-grid img:hover, .gallery-grid img:focus {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      outline: none;
+    }
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; right:0; bottom:0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      z-index: 2000;
+    }
+    .lightbox.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+      user-select: none;
+      pointer-events: none;
+    }
+    #close-lightbox {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 3rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+    #close-lightbox:hover, #close-lightbox:focus {
+      color: #ffcc00;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <h1 tabindex="0">Welcome to Bright Future School</h1>
+  </header>
+  
+  <nav role="navigation" aria-label="Primary navigation">
+    <button id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">☰</button>
+    <div id="nav-links">
+      <a href="#about" tabindex="0">About</a>
+      <a href="#downloads" tabindex="0">Downloads</a>
+      <a href="#events" tabindex="0">Events</a>
+      <a href="#teachers" tabindex="0">Teachers</a>
+      <a href="#gallery" tabindex="0">Gallery</a>
+      <a href="#contact" tabindex="0">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- About -->
+    <section id="about" tabindex="0">
+      <h2>About Our School</h2>
+      <p>Bright Future School is committed to nurturing young minds through quality education and holistic development. Our dedicated staff and vibrant community ensure every student thrives in a safe and inspiring environment.</p>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" tabindex="0">
+      <h2>Downloadable Study Materials</h2>
+      <ul class="download-list" aria-label="Downloadable subject files">
+        <li><a href="/downloads/math101.pdf" download="Math101_BrightFutureSchool.pdf" tabindex="0">Mathematics 101 - Course Material</a></li>
+        <li><a href="/downloads/english101.pdf" download="English101_BrightFutureSchool.pdf" tabindex="0">English 101 - Study Guide</a></li>
+        <li><a href="/downloads/science101.pdf" download="Science101_BrightFutureSchool.pdf" tabindex="0">Science 101 - Lab Manual</a></li>
+        <li><a href="/downloads/history101.pdf" download="History101_BrightFutureSchool.pdf" tabindex="0">History 101 - Notes</a></li>
+      </ul>
+    </section>
+
+    <!-- Events -->
+    <section id="events" tabindex="0">
+      <h2>Upcoming Events</h2>
+      <ul id="events-list" aria-live="polite" aria-relevant="additions"></ul>
+    </section>
+
+    <!-- Teachers -->
+    <section id="teachers" tabindex="0">
+      <h2>Meet Our Teachers</h2>
+      <div class="teacher-cards">
+        <div class="teacher-card" tabindex="0">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ms. Jane Smith" />
+          <h3>Ms. Jane Smith</h3>
+          <p>Mathematics Teacher</p>
+        </div>
+        <div class="teacher-card" tabindex="0">
+          <img src="https://randomuser.me/api/portraits/men/36.jpg" alt="Mr. John Doe" />
+          <h3>Mr. John Doe</h3>
+          <p>Science Teacher</p>
+        </div>
+        <div class="teacher-card" tabindex="0">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Mrs. Emily Davis" />
+          <h3>Mrs. Emily Davis</h3>
+          <p>English Teacher</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" tabindex="0">
+      <h2>School Gallery</h2>
+      <div class="gallery-grid" role="list">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80" alt="Students reading books" tabindex="0" role="listitem" />
+        <img src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?auto=format&fit=crop&w=400&q=80" alt="Science lab experiments" tabindex="0" role="listitem" />
+        <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=400&q=80" alt="Outdoor school activity" tabindex="0" role="listitem" />
+        <img src="https://images.unsplash.com/photo-1565120130287-1e4823a0d76e?auto=format&fit=crop&w=400&q=80" alt="Art class" tabindex="0" role="listitem" />
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" tabindex="0">
+      <h2>Contact Us</h2>
+      <form id="contact-form" action="https://formspree.io/f/yourFormID" method="POST" novalidate>
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required aria-required="true" />
+        
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="_replyto" required aria-required="true" />
+        
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+        
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Lightbox for gallery -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-img-desc">
+    <button id="close-lightbox" aria-label="Close gallery image">&times;</button>
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="social-icons" aria-label="Social media links">
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" tabindex="0">📘</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" tabindex="0">🐦</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" tabindex="0">📸</a>
+    </div>
+    <p>© 2025 Bright Future School. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // NAVIGATION TOGGLE
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+      menuToggle.setAttribute('aria-expanded', !expanded);
+      navLinks.classList.toggle('show');
+    });
+
+    // EVENTS CALENDAR DYNAMIC INSERTION
+    const events = [
+      { date: '2025-10-15', title: 'Parent-Teacher Conference' },
+      { date: '2025-11-01', title: 'Science Fair' },
+      { date: '2025-12-05', title: 'Winter Concert' },
+      { date: '2026-01-10', title: 'New Semester Begins' },
+      { date: '2026-02-14', title: "Valentine's Day Celebration" },
+    ];
+
+    const eventsList = document.getElementById('events-list');
+    events.forEach(event => {
+      const li = document.createElement('li');
+      const eventDate = new Date(event.date);
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      li.textContent = `${eventDate.toLocaleDateString(undefined, options)} — ${event.title}`;
+      eventsList.appendChild(li);
+    });
+
+    // GALLERY LIGHTBOX
+    const galleryImages = document.querySelectorAll('.gallery-grid img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightboxBtn = document.getElementById('close-lightbox');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('show');
+        closeLightboxBtn.focus();
+      });
+      img.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          img.click();
+        }
+      });
+    });
+
+    closeLightboxBtn.addEventListener('click', () => {
+      lightbox.classList.remove('show');
+      // Return focus to last clicked image for accessibility
+      galleryImages.forEach(img => {
+        if (img.src === lightboxImg.src) {
+          img.focus();
+        }
+      });
+    });
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && lightbox.classList.contains('show')) {
+        lightbox.classList.remove('show');
+        galleryImages.forEach(img => {
+          if (img.src === lightboxImg.src) {
+            img.focus();
+          }
+        });
+      }
+    });
+
+    // DISABLE IMAGE DOWNLOAD RIGHT-CLICK ETC.
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('contextmenu', e => e.preventDefault());
+      img.addEventListener('dragstart', e => e.preventDefault());
+    });
+  </script>
+</body>
+</html>
